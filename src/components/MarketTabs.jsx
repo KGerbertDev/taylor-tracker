@@ -7,7 +7,6 @@ function MarketTabs({ market, setMarket }) {
         <button
           key={name}
           className={name === market ? "active" : ""}
-          aria-pressed={name === market}
           onClick={() => setMarket(name)}
         >
           {name}

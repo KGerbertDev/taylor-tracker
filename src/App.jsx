@@ -1,92 +1,72 @@
 import { useEffect, useState } from "react";
-import MarketTabs from "./components/MarketTabs.jsx";
-import Summary from "./components/Summary.jsx";
-import PriceTable from "./components/PriceTable.jsx";
-import { addTaylor, findStartDay } from "./utils/taylor.js";
-
-const FIVE_MINUTES = 5 * 60 * 1000;
+import Navbar from "./components/Navbar.jsx";
+import Footer from "./components/Footer.jsx";
+import PastDates from "./components/PastDates.jsx";
+import TaylorNumbers from "./components/TaylorNumbers.jsx";
+import getNumbers from "./utils/getNumbers.js";
+import getCycleDay from "./utils/getCycleDay.js";
+import Instructions from "./components/Instructions.jsx";
 
 function App() {
   const [market, setMarket] = useState("ES");
   const [days, setDays] = useState([]);
-  const [startDate, setStartDate] = useState("");
-  const [updated, setUpdated] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
     let ignore = false;
     setDays([]);
     setError("");
-    setUpdated("");
-    setStartDate("");
 
-    async function getPrices() {
+    async function getDays() {
       try {
         const response = await fetch(`/api/prices?market=${market}`);
+        if (!response.ok) throw new Error("No prices");
         const data = await response.json();
-        if (!response.ok) throw new Error(data.error);
         if (ignore) return;
-
-        const saved = localStorage.getItem(`start-${market}`);
-        const stillThere = data.days.some((day) => day.date === saved);
-        const start = stillThere ? saved : findStartDay(data.days);
-        localStorage.setItem(`start-${market}`, start);
-
-        setStartDate(start);
-        setDays(data.days);
-        setUpdated(new Date().toLocaleTimeString());
+        setDays(data);
         setError("");
       } catch {
-        if (!ignore) setError("Prices did not load. Trying again in 5 minutes.");
+        if (!ignore) setError("Prices did not load. Refresh to try again.");
       }
     }
 
-    getPrices();
-    const timer = setInterval(getPrices, FIVE_MINUTES);
+    getDays();
+    const timer = setInterval(getDays, 30 * 60 * 1000);
     return () => {
       ignore = true;
       clearInterval(timer);
     };
   }, [market]);
 
-  function changeStart(date) {
-    localStorage.setItem(`start-${market}`, date);
-    setStartDate(date);
+  const previousDay = days[days.length - 1];
+
+    return (
+    <>
+      <Navbar market={market} setMarket={setMarket} />
+
+      <main>
+        {error && <p>{error}</p>}
+        {!error && days.length === 0 && <p>Loading {market} prices...</p>}
+
+        {days.length > 0 && (
+          <>
+          <Instructions />
+            <TaylorNumbers
+  title={
+    <>
+      {market} next session <span>(after {previousDay.date})</span>
+    </>
   }
+  numbers={getNumbers(previousDay)}
+  cycleDay={getCycleDay(days)}
+/>
+<PastDates days={days} />
+          </>
+        )}
+      </main>
 
-  const rows = addTaylor(days, startDate).reverse();
-
-  return (
-    <main>
-      <header>
-        <h1>Taylor Tracker</h1>
-        <MarketTabs market={market} setMarket={setMarket} />
-      </header>
-
-      {error && <p className="error">{error}</p>}
-      {!error && rows.length === 0 && <p>Loading {market} prices...</p>}
-
-      {rows.length > 0 && (
-        <>
-          <Summary today={rows[0]} />
-          <label>
-            First buy day{" "}
-            <select
-              value={startDate}
-              onChange={(event) => changeStart(event.target.value)}
-            >
-              {rows.map((day) => (
-                <option key={day.date}>{day.date}</option>
-              ))}
-            </select>
-          </label>
-          <PriceTable rows={rows} />
-          <p className="note">
-            Updated {updated}. Prices from Yahoo Finance, may be delayed.
-          </p>
-        </>
-      )}
-    </main>
+      <Footer />
+    </>
   );
 }
 
