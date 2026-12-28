@@ -176,6 +176,43 @@ button {
 .sell-box {
   background: #ffecec;
 }
+/* ===== Distance pop-up ===== */
+.envelope {
+  position: relative;
+}
+
+.distance {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  padding: 12px 16px;
+  background: #333333;
+  color: white;
+  border-radius: 8px;
+}
+
+.envelope:hover .distance,
+.envelope:focus .distance {
+  display: block;
+}
+
+.distance p {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.2fr;
+  margin: 4px 0;
+  text-align: right;
+}
+
+.distance p > :first-child {
+  text-align: left;
+}
+
+.distance small {
+  font-size: 11px;
+}
 /* ===== Price badge ===== */
 .price-badge {
   position: absolute;
@@ -223,13 +260,28 @@ button {
   right: 0;
   width: 400px;
   border: 1px solid gray;
+  z-index: 2;
 }
 
 .day-badge:hover .rhythm,
 .day-badge:focus .rhythm {
   display: block;
 }
+/* ===== News ===== */
+.news {
+  margin-top: 24px;
+  text-align: center;
+}
 
+.news p {
+  margin: 4px 0;
+}
+
+.news-today {
+  color: #b00000;
+  font-size: 18px;
+  font-weight: bold;
+}
 /* ===== Past dates ===== */
 .dates {
   display: flex;

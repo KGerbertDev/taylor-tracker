@@ -6,6 +6,7 @@ import TaylorNumbers from "./components/TaylorNumbers.jsx";
 import getNumbers from "./utils/getNumbers.js";
 import getCycleDay from "./utils/getCycleDay.js";
 import Instructions from "./components/Instructions.jsx";
+import NewsBar from "./components/NewsBar.jsx";
 
 function App() {
   const [market, setMarket] = useState("ES");
@@ -62,7 +63,9 @@ setPrice(data.price);
   numbers={getNumbers(previousDay)}
   cycleDay={getCycleDay(days)}
   price={price}
+  market={market}
 />
+<NewsBar />
 <PastDates days={days} />
           </>
         )}
