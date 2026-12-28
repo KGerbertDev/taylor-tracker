@@ -1,3 +1,4 @@
+
 function DayBadge({ day }) {
   const color = day.toLowerCase().replaceAll(" ", "-");
 

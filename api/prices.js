@@ -19,7 +19,7 @@ function getHour(date) {
 
 async function handler(req, res) {
   res.setHeader("Content-Type", "application/json");
-    const params = new URL(req.url, "http://localhost").searchParams;
+  const params = new URL(req.url, "http://localhost").searchParams;
   const symbol = SYMBOLS[params.get("market")] || SYMBOLS.ES;
   const address = `https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?range=1mo&interval=1d`;
 
@@ -53,7 +53,9 @@ async function handler(req, res) {
       });
     });
 
-    res.end(JSON.stringify(days.slice(-11)));
+    const price = result.meta.regularMarketPrice;
+
+    res.end(JSON.stringify({ price: price, days: days.slice(-11) }));
   } catch (error) {
     console.error(error);
     res.statusCode = 502;

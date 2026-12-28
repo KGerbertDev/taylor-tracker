@@ -10,6 +10,7 @@ import Instructions from "./components/Instructions.jsx";
 function App() {
   const [market, setMarket] = useState("ES");
   const [days, setDays] = useState([]);
+  const [price, setPrice] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -23,7 +24,8 @@ function App() {
         if (!response.ok) throw new Error("No prices");
         const data = await response.json();
         if (ignore) return;
-        setDays(data);
+        setDays(data.days);
+setPrice(data.price);
         setError("");
       } catch {
         if (!ignore) setError("Prices did not load. Refresh to try again.");
@@ -31,7 +33,7 @@ function App() {
     }
 
     getDays();
-    const timer = setInterval(getDays, 30 * 60 * 1000);
+    const timer = setInterval(getDays, 1 * 60 * 1000);
     return () => {
       ignore = true;
       clearInterval(timer);
@@ -59,6 +61,7 @@ function App() {
   }
   numbers={getNumbers(previousDay)}
   cycleDay={getCycleDay(days)}
+  price={price}
 />
 <PastDates days={days} />
           </>

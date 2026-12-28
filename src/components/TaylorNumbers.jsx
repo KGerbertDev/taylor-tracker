@@ -1,12 +1,14 @@
 import Envelope from "./Envelope.jsx";
 import NumberBox from "./NumberBox.jsx";
 import DayBadge from "./DayBadge.jsx";
+import PriceBadge from "./PriceBadge.jsx";
 
-function TaylorNumbers({ title, numbers, cycleDay  }) {
+function TaylorNumbers({ title, numbers, cycleDay, price }) {
   return (
     <section className="taylor-numbers">
-     <h2>{title}</h2>
-{cycleDay && <DayBadge day={cycleDay} />}
+         <h2>{title}</h2>
+      {price && <PriceBadge price={price} />}
+      {cycleDay && <DayBadge day={cycleDay} />}
       <div className="envelopes">
         <Envelope
           name="Buy"

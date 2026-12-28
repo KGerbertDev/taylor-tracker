@@ -176,6 +176,22 @@ button {
 .sell-box {
   background: #ffecec;
 }
+/* ===== Price badge ===== */
+.price-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.price-badge strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.price-badge small {
+  font-size: 13px;
+}
 
 /* ===== Day badge ===== */
 .day-badge {
@@ -276,7 +292,11 @@ button {
   .envelope .number-box p {
     margin: 6px 0;
   }
-
+  .price-badge {
+    position: static;
+    margin-bottom: 12px;
+    text-align: center;
+  }
   .day-badge {
     position: static;
     width: fit-content;
