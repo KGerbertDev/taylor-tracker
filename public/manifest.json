@@ -1,0 +1,16 @@
+{
+  "name": "Taylor Tracker",
+  "short_name": "Taylor",
+  "id": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#d6d2d1",
+  "theme_color": "#333333",
+  "icons": [
+    {
+      "src": "/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
