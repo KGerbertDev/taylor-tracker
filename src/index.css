@@ -282,6 +282,30 @@ button {
   font-size: 18px;
   font-weight: bold;
 }
+/* ===== Alerts ===== */
+.alerts {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.alerts button {
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ===== Alerts ===== */
+.alerts {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.alerts button {
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
 /* ===== Past dates ===== */
 .dates {
   display: flex;
