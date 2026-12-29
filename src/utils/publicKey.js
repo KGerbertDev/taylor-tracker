@@ -1,1 +1,1 @@
-export const PUBLIC_KEY = "BLLLmfFGEHAREp2lOaLXDeLyRPkwrdjdKbTDdFjzDLo6TOzjEsfLYak5wp1Iv4xlAGzTHAqW7xVI6qre5Fy1LHg";
+export const PUBLIC_KEY = "BHE6QRdDyNzxfRMaNHMze3xgtdj-KfXA-IGPZc9zcs9tSHSbLBIoCpj89A1rwEi_zLdbHuf-CHibflHW441HkqE";
