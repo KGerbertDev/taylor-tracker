@@ -37,7 +37,7 @@ function WhiteHouse() {
     <section className="white-house">
       <h2>From the White House</h2>
       {headlines.map((headline) => (
-        <p key={headline.link}>
+        <p className="white-house-para" key={headline.link}>
           <a href={headline.link} target="_blank" rel="noreferrer">
             {headline.title}
           </a>
