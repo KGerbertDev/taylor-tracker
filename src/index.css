@@ -305,7 +305,20 @@ button {
   font: inherit;
   cursor: pointer;
 }
+/* ===== White House ===== */
+.white-house p {
+  margin: 12px 0;
+}
 
+.white-house a {
+  color: inherit;
+  font-weight: bold;
+}
+
+.white-house small {
+  display: block;
+  margin-top: 4px;
+}
 /* ===== Past dates ===== */
 .dates {
   display: flex;

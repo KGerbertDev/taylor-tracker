@@ -8,6 +8,7 @@ import getCycleDay from "./utils/getCycleDay.js";
 import Instructions from "./components/Instructions.jsx";
 import NewsBar from "./components/NewsBar.jsx";
 import AlertButton from "./components/AlertButton.jsx";
+import WhiteHouse from "./components/WhiteHouse.jsx";
 
 function App() {
   const [market, setMarket] = useState("ES");
@@ -68,6 +69,7 @@ setPrice(data.price);
 />
 <NewsBar />
 <AlertButton />
+<WhiteHouse />
 <PastDates days={days} />
           </>
         )}
